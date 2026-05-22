@@ -1,19 +1,39 @@
-frontend: http://localhost
-backend: http://localhost:3001
+# Zikola Dockerized Full-Stack Application
 
-#service:
+A containerized full-stack application built with **Node.js**, **Express**, **PostgreSQL**, **Nginx**, and **Docker**.
 
-frontend p:80 nginx
-backend p:3000 node.js
-database p:5432 postgress
+## Architecture
 
+Frontend → Nginx → Port 80  
+Backend → Node.js / Express → Port 3001  
+Database → PostgreSQL → Port 5432
 
-enviroment-db:
-postgress-user---database user
-postgress-password----database password
-postgress-db----database name
+---
 
-#api-end-point
-'GET /api/health'-health-check
- 'GET /api/items'-list-all-items
- 'post /api/items'-creat-new-item
+## Services
+
+| Service | Technology | Port |
+|----------|-----------|------|
+| Frontend | Nginx | 80 |
+| Backend | Node.js / Express | 3001 |
+| Database | PostgreSQL | 5432 |
+
+---
+
+## Project Structure
+
+```bash
+zikola/
+│── frontend/
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   └── index.html
+│
+│── backend/
+│   ├── Dockerfile
+│   ├── server.js
+│   ├── package.json
+│   └── init.sql
+│
+│── docker-compose.yml
+│── README.md
