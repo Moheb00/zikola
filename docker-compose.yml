@@ -1,19 +1,24 @@
-version: "3.8"
 services:
+
   frontend:
-    image: nginx:latest
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: ${DOCKER_USERNAME}/zikola-frontend:latest
     ports:
       - "80:80"
-    volumes:
-      - ./frontend:/usr/share/nginx/html
     networks:
       - frontend-net
     depends_on:
-      - backend
+      backend:
+        condition: service_started
+    restart: unless-stopped
 
   backend:
     build:
       context: ./backend
+      dockerfile: Dockerfile
+    image: ${DOCKER_USERNAME}/zikola-backend:latest
     ports:
       - "3001:3001"
     environment:
@@ -25,10 +30,12 @@ services:
       - frontend-net
       - backend-net
     depends_on:
-      - db
-    
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
   db:
-    image: postgres:15
+    image: postgres:15-alpine
     environment:
       - POSTGRES_USER=app
       - POSTGRES_PASSWORD=secret
@@ -41,7 +48,7 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U app -d myapp"]
       interval: 10s
-      timeout: 10s
+      timeout: 5s
       retries: 5
       start_period: 30s
 
