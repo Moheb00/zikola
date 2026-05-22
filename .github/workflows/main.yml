@@ -1,0 +1,23 @@
+name: Build Docker Images
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-images:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build frontend image
+        run: docker build -t zikola-frontend ./frontend
+
+      - name: Build backend image
+        run: docker build -t zikola-backend ./backend
+
+      - name: Show images
+        run: docker images
